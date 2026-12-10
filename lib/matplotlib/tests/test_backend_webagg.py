@@ -89,9 +89,11 @@ def test_websocket_rejects_cross_origin(host, origin):
     from matplotlib.backends.backend_webagg import WebAggApplication
 
     ws = WebAggApplication.WebSocket.__new__(WebAggApplication.WebSocket)
+    ws.application = MagicMock()
+    ws.application.settings = {}
     ws.request = MagicMock()
     ws.request.headers = {"Host": host}
-    assert ws.check_origin(origin) is allowed
+    assert ws.check_origin(origin) is False
 
 
 @pytest.mark.backend('webagg')
